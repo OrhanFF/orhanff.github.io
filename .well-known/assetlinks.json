@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.offstudios.tictactoe",
+      "sha256_cert_fingerprints": [
+        "2A:9F:03:E0:BB:26:74:7A:6F:FA:32:42:97:21:0F:F6:A0:CE:21:13:B5:77:30:F1:F5:E7:BC:21:C3:81:F4:1A"
+      ]
+    }
+  }
+]
