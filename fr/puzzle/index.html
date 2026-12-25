@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Défi du jour · Infinite XOX</title>
+<meta name="description" content="En combien d'essais vas-tu réussir ?">
+<!-- og:url BİLEREK yok: bazı uygulamalar karta basınca linki değil onu
+     açıyor, o zaman oda kodu kaybolurdu. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Infinite XOX">
+<meta property="og:title" content="Défi du jour">
+<meta property="og:description" content="En combien d'essais vas-tu réussir ?">
+<meta property="og:image" content="https://orhanff.github.io/gorsel/bulmaca.png">
+<meta property="og:image:secure_url" content="https://orhanff.github.io/gorsel/bulmaca.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Infinite XOX">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://orhanff.github.io/gorsel/bulmaca.png">
+<style>
+@font-face{font-family:Bricolage;src:url(/gorsel/BricolageDisplay.ttf);font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#FAF6EB;color:#25221E;font:17px/1.45 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
+main{width:100%;max-width:440px;text-align:center}
+img{display:block;width:100%;height:auto;border-radius:28px}
+h1{font:400 32px/1.15 Bricolage,system-ui,sans-serif;margin:26px 0 6px}
+p{margin:0;color:#5F574B}
+.code{margin:20px 0 0;background:#FFFDF7;border:2px solid #E9E1D0;border-radius:22px;padding:12px}
+.code b{display:block;font:400 34px/1.2 Bricolage,system-ui,sans-serif;letter-spacing:2px;color:#25221E}
+a{display:block;margin-top:22px;background:#25221E;color:#FFF8E6;text-decoration:none;font-weight:700;border-radius:99px;padding:17px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<img src="/gorsel/bulmaca.png" width="1200" height="630" alt="Infinite XOX">
+<h1>Défi du jour</h1>
+<p id="note">Ce jeu est pour l'instant sur les téléphones Android.<br>Touche le lien depuis ton téléphone Android.</p>
+<div class="code" id="code" hidden>Code du salon<b></b></div>
+<a id="store" href="https://play.google.com/store/apps/details?id=com.offstudios.tictactoe">Ouvrir dans Google Play</a>
+</main>
+<script>
+(function () {
+  var store = document.getElementById('store').href;
+  var code = (/[?&]k=(\d{6})(?!\d)/.exec(location.search) || [])[1];
+  if (code) {
+    var box = document.getElementById('code');
+    box.querySelector('b').textContent = code.slice(0, 3) + ' ' + code.slice(3);
+    box.hidden = false;
+  }
+  var ua = navigator.userAgent;
+  if (!/Android/i.test(ua)) return;
+  document.getElementById('note').textContent = "Ouverture de Google Play";
+
+  // Uygulama yüklü ama link tarayıcıda açıldıysa önce uygulama denenir,
+  // yüklü değilse aynı satır Google Play'e gider. Uygulama içi tarayıcılar
+  // (Instagram, Facebook) bu biçimi tanımıyor, onlara düz mağaza adresi.
+  var plain = /; wv\)|FBAN|FBAV|Instagram|Firefox/i.test(ua) || !/Chrome\//.test(ua);
+  if (plain) { location.replace(store); return; }
+  location.href = 'intent://' + location.host + location.pathname + (code ? '?k=' + code : '')
+    + '#Intent;scheme=https;package=com.offstudios.tictactoe;S.browser_fallback_url=' + encodeURIComponent(store) + ';end';
+  setTimeout(function () {
+    if (document.visibilityState === 'visible') location.href = store;
+  }, 1500);
+})();
+</script>
+</body>
+</html>
